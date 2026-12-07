@@ -12,12 +12,16 @@ from models import Base, User
 
 # --- Конфігурація ---
 load_dotenv()
-SECRET_KEY = "SECRET_KEY_ZOOSMARTCARE_PROJECT_2025"
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY is not set. Copy .env.example to .env and fill it in.")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
 # Налаштування БД
-SQLALCHEMY_DATABASE_URL = "postgresql://postgres:12345@127.0.0.1:5432/ZooSmartCare"
+SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL")
+if not SQLALCHEMY_DATABASE_URL:
+    raise RuntimeError("DATABASE_URL is not set. Copy .env.example to .env and fill it in.")
 engine = create_engine(
     SQLALCHEMY_DATABASE_URL,
     connect_args={"client_encoding": "utf8"} 

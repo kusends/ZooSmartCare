@@ -6,6 +6,12 @@
 
 The system bridges the gap between biological species' needs for a stable environment and the physical limitations of staff, ensuring continuous, automated control 24/7.
 
+## Getting Started (Backend)
+
+1. Install dependencies: `pip install -r requirements.txt`
+2. Copy `.env.example` to `.env` and set `SECRET_KEY` and `DATABASE_URL` (PostgreSQL).
+3. Run the API: `uvicorn main:app --reload`
+
 ## Core Functionality
 
 The solution operates on a closed-loop management cycle: **Monitoring → Response → Analysis**.
